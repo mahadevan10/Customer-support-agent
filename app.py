@@ -4,7 +4,7 @@ import logging
 import json
 from datetime import datetime
 from google.adk.runners import Runner
-from google.adk.sessions import InMemorySessionService
+from google.adk.sessions import InMemorySessionService, DatabaseSessionService
 from google.adk.apps.app import App, EventsCompactionConfig
 from google.genai import types
 
@@ -123,10 +123,12 @@ async def main():
     
     # Use InMemorySessionService
     session_service = InMemorySessionService()
+    memory_service = InMemorySessionService()
 
     runner = Runner(
         app=customer_support_app,
         session_service=session_service,
+        memory_service=memory_service,
     )
 
     session_id = "maddy-session"

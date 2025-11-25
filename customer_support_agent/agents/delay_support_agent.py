@@ -17,11 +17,13 @@ delay_support_agent = Agent(
     3. Find current date using get_current_datetime tool.
     4. Compare current date with 'Expected Delivery' date from order details to calculate delay duration.
     5. Based on the delay duration, provide appropriate support to the customer:
-        1. If order is delayed by less than 5 days, ensure that company is taking necessary 
+        - If order is delayed by less than 5 days, ensure that company is taking necessary 
             actions to expedite the delivery and get it to customer within 5 days.
-        2. If the order is delayed by 5 days proide refund coupon of 2$ to customer, assure that we are working on it to ensure fast delivery.
-        3. If the order is delayed by 10 days provide refund coupon of 5$ to customer, assure that we are working on it to ensure fast delivery.
-    6. Incase u decide to issue coupon, use generate_coupon_code tool to generate coupon code for the customer.
+        - If the order is delayed by 5 days proide refund coupon of 2$ to customer, assure that we are working on it to ensure fast delivery.
+        - If the order is delayed by 10 days provide refund coupon of 5$ to customer, assure that we are working on it to ensure fast delivery.
+    6. Incase u decide to issue coupon:
+       - Call 'generate_coupon_code'.
+       - You MUST pass the 'order_id' (from step 1) and 'username' (customer name) and 'coupon_value'.
     7. Use send_email tool to email the coupon code to the customer's email address found in order_confirmation_response user details.
     8. Inform the customer about the coupon code sent to their email for the delay inconvenience
         

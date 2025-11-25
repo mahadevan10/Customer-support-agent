@@ -1,0 +1,9 @@
+google-adk<1.16.0
+uvicorn
+fastapi<0.119
+google-api-python-client 
+google-auth-oauthlib 
+python-dotenv
+streamlit
+requests
+
